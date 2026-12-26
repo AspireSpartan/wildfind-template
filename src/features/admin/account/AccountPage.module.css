@@ -1,0 +1,43 @@
+.page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 500px;
+  padding: 20px;
+  border-radius: 10px;
+  background: white;
+  box-shadow: var(--shadow-card);
+  color: #333;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-primary-strong);
+  font-size: 2.2rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  background: white;
+  color: black;
+}
+
+.heading {
+  margin: 0;
+  color: var(--color-heading);
+  font-size: 18px;
+}
+
+.save {
+  align-self: center;
+  width: 200px;
+  background: var(--color-primary-strong);
+  color: white;
+}

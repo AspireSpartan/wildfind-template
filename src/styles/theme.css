@@ -1,0 +1,91 @@
+/* Fonts, animations and neutral colours shared by every page. Use these instead of repeating
+   values. The other colours come from wildfind.config.js: colors.primary is --color-primary. */
+@import url("https://fonts.googleapis.com/css2?family=Afacad&family=Anton&family=Luckiest+Guy&family=Montserrat:ital,wght@0,400;1,400&display=swap");
+
+:root {
+  --color-heading: #424242;
+  --color-muted: #534d4d;
+
+  --font-display: "Anton", sans-serif;
+  --font-wordmark: "Luckiest Guy", cursive;
+  --font-landing: "Montserrat", sans-serif;
+  --font-label: "Afacad", sans-serif;
+  --font-admin: "Poppins", sans-serif;
+  --font-admin-heading: "Lato", sans-serif;
+  --font-card: "Basic", sans-serif;
+
+  --shadow-card: 5px 3px 8px -2px rgba(0, 0, 0, 0.25);
+  --shadow-toolbar: 3px 7px 21px -1px rgba(0, 0, 0, 0.25);
+
+  /* CSS modules rename any animation they mention, so they reach these through a variable. */
+  --fade-in: fadeIn;
+  --fade-in-scale: fadeInScale;
+  --slide-up: slideUp;
+  --slide-down: slideDown;
+  --slide-from-left: slideFromLeft;
+  --slide-from-right: slideFromRight;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

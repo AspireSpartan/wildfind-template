@@ -1,0 +1,115 @@
+.page {
+  animation: var(--fade-in) 1.2s ease-out;
+  font-family: var(--font-landing);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  width: 100vw;
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  background-image: var(--background-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 10vh;
+  background-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+.card {
+  box-sizing: border-box;
+  width: calc(100% - 30px);
+  max-width: 460px;
+  padding: 30px;
+  text-align: center;
+
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--color-primary-strong) 77%, transparent) 33.64%,
+    color-mix(in srgb, color-mix(in srgb, var(--color-primary-strong) 20%, black) 77%, transparent) 68.91%
+  );
+
+  border-radius: 25px;
+  border: 1px solid var(--color-primary-strong);
+
+  backdrop-filter: blur(10px);
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+
+  transition:
+    transform 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out;
+  animation: var(--slide-up) 0.8s ease-out;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.title {
+  font-size: 30px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  display: inline-block;
+  border-bottom: 3px solid white;
+  padding-bottom: 5px;
+}
+
+.submitButton {
+  width: 50%;
+  padding: 10px;
+  background-color: color-mix(in srgb, var(--color-accent) 70%, black);
+  box-shadow: 0px 0px 13.6px 0px rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.submitButton:hover {
+  background-color: var(--color-accent);
+}
+
+.forgot {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+  color: white;
+}
+
+.forgotButton {
+  background: none;
+  border: none;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: 14px;
+}
+
+.forgotButton:hover {
+  color: #fff;
+}
+
+.passwordToggle {
+  margin: -5px 0 5px;
+  text-align: left;
+}

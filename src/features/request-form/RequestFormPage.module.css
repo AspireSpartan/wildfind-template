@@ -1,0 +1,266 @@
+.page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: var(--background-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow-y: auto;
+}
+
+.panel {
+  position: relative;
+  background-color: var(--color-primary);
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 15px;
+  width: 100vw;
+  height: 450px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  margin-top: 0;
+  padding-left: 5%;
+  overflow: visible;
+}
+
+.panel input,
+.panel textarea {
+  position: relative;
+  z-index: 2;
+  background-color: white;
+  color: black;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.photo {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  margin-top: 50px;
+  padding-right: 100px;
+  position: relative;
+}
+
+.notice {
+  margin: auto;
+  padding: 30px;
+  border-radius: 15px;
+  background: white;
+  color: #333;
+  text-align: center;
+}
+
+.header {
+  text-align: center;
+  padding: 20px;
+  padding-bottom: 100px;
+  width: 100%;
+}
+
+.logo {
+  font-size: 30px;
+}
+
+/* The huge letters behind the form */
+.watermark {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.05);
+  font-family: var(--font-wordmark);
+  font-size: 400px;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.title {
+  font-family: "Anton SC", sans-serif;
+  font-size: 32px;
+  font-weight: bold;
+  color: var(--color-primary-strong);
+  margin-top: 5px;
+}
+
+.subtitle {
+  font-family: var(--font-label);
+  font-size: 14px;
+  color: black;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.preview {
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  border: 10px solid var(--color-primary);
+  background-color: #ddd;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.preview p {
+  font-size: 3rem;
+  color: var(--color-primary-strong);
+  font-weight: bold;
+}
+
+.itemBox {
+  margin-top: 10px;
+  width: 270px;
+  background-color: var(--color-primary-strong);
+  color: white;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 30px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.itemText {
+  font-family: "Arial", sans-serif;
+  font-style: italic;
+  color: var(--color-accent);
+  font-size: 20px;
+}
+
+.uploadText {
+  font-family: var(--font-label);
+  font-style: italic;
+  font-size: 10px;
+  margin: 0px;
+}
+
+.form {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 600px;
+}
+
+.submitButton {
+  position: relative;
+  z-index: 2;
+  margin: 10px auto 0;
+  font-size: 1rem;
+  font-weight: bold;
+  background: linear-gradient(135deg, var(--color-primary-bright), var(--color-primary));
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 25px;
+  cursor: pointer;
+  width: 100%;
+  max-width: 200px;
+  transition: 0.3s ease-in-out;
+}
+
+.submitSection {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 35px;
+  margin-bottom: 100px;
+}
+
+.uploadButton {
+  background-color: var(--color-primary-strong);
+  color: white;
+  font-size: 1.5rem;
+  width: 47px;
+  height: 47px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  left: 150px;
+  bottom: 105px;
+  transform: translateY(-50%);
+  transition: background-color 0.3s ease;
+}
+
+.uploadButton:hover {
+  background-color: var(--color-primary);
+}
+
+.uploadButton:focus {
+  outline: none;
+}
+
+.submitButton:hover {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-bright));
+  transform: scale(1.05);
+}
+
+/* The photo moves below the form when they no longer fit next to each other */
+@media (max-width: 1100px) {
+  .header {
+    box-sizing: border-box;
+    padding-bottom: 30px;
+  }
+
+  .title {
+    font-size: 26px;
+  }
+
+  .panel {
+    box-sizing: border-box;
+    flex-direction: column;
+    flex-shrink: 0;
+    height: auto;
+    padding: 20px;
+  }
+
+  .photo {
+    margin: 30px 0 0;
+    padding: 0;
+  }
+
+  .preview {
+    box-sizing: border-box;
+    width: 230px;
+    height: 230px;
+  }
+
+  .uploadButton {
+    position: absolute;
+    top: 175px;
+    bottom: auto;
+    left: calc(50% + 55px);
+    transform: none;
+  }
+
+  .submitSection {
+    margin-bottom: 50px;
+  }
+}

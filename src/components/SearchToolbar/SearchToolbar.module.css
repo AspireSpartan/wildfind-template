@@ -1,0 +1,116 @@
+.toolbar {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  flex-direction: row;
+  align-items: center;
+  gap: 18px;
+  position: relative;
+  animation: var(--fade-in-scale) 0.8s ease-in-out;
+}
+
+.bar {
+  flex: 0 1 740px;
+  min-width: 0;
+  height: 61px;
+  display: flex;
+  position: relative;
+  border-radius: 15px;
+  border: 1px solid #fff;
+  background: #fff;
+  box-shadow: var(--shadow-toolbar);
+  flex-direction: row;
+  align-items: center;
+  gap: 25px;
+}
+
+.icon {
+  color: var(--color-primary-strong);
+  width: 30px;
+  height: 30px;
+  position: relative;
+  left: 20px;
+  cursor: pointer;
+}
+
+.line {
+  position: relative;
+  left: 10px;
+  width: 1px;
+  height: 55px;
+  background: #d9d9d9;
+}
+
+.input {
+  color: black;
+  flex-grow: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  max-width: 610px;
+  background: transparent;
+  font-size: 0.85em;
+  padding: 6px;
+  border-radius: 5px;
+}
+
+.buttons {
+  display: flex;
+  position: relative;
+  align-items: center;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 0px;
+  bottom: -1px;
+  left: 0px;
+  margin: 0px 0px 0px;
+}
+
+.importButton {
+  width: 100px;
+  height: 62px;
+  border-radius: 0px 30px;
+  background: white;
+  box-shadow: 7px 14px 21.4px -4px rgba(0, 0, 0, 0.25);
+  border-bottom-left-radius: 30.5px;
+  border-radius: 0 0 0 30.5px;
+}
+
+.exportButton {
+  width: 100px;
+  height: 62px;
+  border-radius: 0px 30.082px 0px 0px;
+  background: white;
+  box-shadow: 0px 14px 21.4px -4px rgba(0, 0, 0, 0.25);
+  border-top-right-radius: 30.08px;
+}
+
+.buttons svg {
+  width: 26px;
+  height: 26px;
+  color: var(--color-primary-strong);
+}
+
+.importButton:hover,
+.exportButton:hover {
+  background-color: #f0f0f0;
+  box-shadow: 0px 20px 30px -5px rgba(0, 0, 0, 0.3);
+  transform: scale(1.05);
+  transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .toolbar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .bar {
+    flex-basis: 100%;
+  }
+
+  .importButton,
+  .exportButton {
+    width: 65px;
+  }
+}

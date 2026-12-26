@@ -1,0 +1,439 @@
+.layout {
+  width: 100vw;
+  font-family: var(--font-admin);
+  background: #f4f4f4;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+}
+
+.body {
+  width: 100%;
+}
+
+.header {
+  width: 100%;
+  height: 14vh;
+  position: relative;
+  top: 0;
+  background-color: white;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0px 10px 10px 0px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.navbar {
+  background-color: #ffffff;
+  padding: 10px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 61px;
+  position: relative;
+  top: 0vh;
+  z-index: 3;
+  box-shadow: 0px 1px 11.5px 0px rgba(0, 0, 0, 0.25);
+}
+
+.navbar ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  padding-top: 13px;
+  width: 100%;
+}
+
+.navbar ul li.menuIcon {
+  margin-left: 15px;
+}
+
+.navbar ul li.menuIcon svg {
+  width: 32px;
+  height: 27px;
+}
+
+.navbar ul.navbarRight {
+  display: flex;
+  align-items: center;
+  margin-left: 55% !important;
+}
+
+.navbar ul li.notificationIcon {
+  position: relative;
+  margin-right: -10px;
+}
+
+.navbar ul li.notificationIcon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  min-width: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: var(--color-primary-strong);
+  color: white;
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.navbar ul li.profileIcon svg {
+  width: 46px;
+  height: 46px;
+  color: #a9a9a9;
+}
+
+.navbar ul li a {
+  text-decoration: none;
+  color: rgb(118, 117, 117);
+  font-size: 18px !important;
+  font-weight: bold;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.navbar ul li a svg {
+  display: block;
+  cursor: pointer;
+}
+
+.navbar ul li.adminName {
+  font-weight: bold;
+  margin-left: -30px;
+  cursor: default;
+  margin-top: -2px;
+}
+
+.navbar ul li a:hover svg {
+  opacity: 0.7;
+}
+
+.sidebar {
+  background: #ffffff;
+  color: rgb(118, 117, 117);
+  width: 100px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  padding-top: 180px !important;
+  box-sizing: border-box;
+  overflow: hidden auto; /* Scrolls on screens too short for every section */
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+
+  transition:
+    transform 0.3s ease-in-out,
+    opacity 0.3s ease-in-out;
+  opacity: 1;
+  border-radius: 12px;
+}
+
+.sidebar.collapsed {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sidebar.collapsed nav ul li a {
+  font-size: 0;
+  padding: 0;
+  opacity: 0;
+}
+
+.sidebar.collapsed nav ul li a svg {
+  margin-bottom: 0;
+  transform: scale(0.9);
+}
+
+.sidebar.collapsed .logout svg {
+  margin-bottom: 0;
+}
+
+.sidebar.collapsed nav ul li a,
+.sidebar nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+
+.sidebar nav ul li {
+  width: 100%;
+  text-align: center;
+  margin: 20px 0;
+}
+
+.sidebar nav ul li a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: rgb(28, 27, 27);
+  font-size: 14px;
+  transition: all 0.3s ease-in-out;
+  padding: 10px 0;
+  position: relative;
+  transition:
+    transform 0.3s ease-in-out,
+    opacity 0.3s ease-in-out;
+}
+
+.sidebar nav ul li a svg {
+  width: 25px !important;
+  height: auto;
+  margin-bottom: 10px;
+  transition: transform 0.3s ease-in-out;
+}
+
+.sidebar nav ul li a:hover {
+  color: black;
+  transform: translateY(-3px);
+}
+
+.sidebar nav ul li a:hover svg {
+  transform: scale(1.1);
+}
+
+.sidebar nav ul li a::after {
+  content: "";
+  width: 60%;
+  height: 2px;
+  background: var(--color-primary);
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.sidebar nav ul li a:hover::after {
+  opacity: 1;
+}
+
+.sidebar nav ul li a.active {
+  color: var(--color-primary);
+  font-weight: bold;
+}
+
+.sidebar nav ul li a.active svg {
+  transform: scale(1.1);
+}
+
+.sidebar nav ul li a.active::after {
+  opacity: 1;
+}
+
+.logout {
+  padding: 10px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: 0.3s ease-in-out;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: -10px;
+}
+
+.logout svg {
+  width: 20px !important;
+  height: auto;
+  margin-bottom: 4px !important;
+}
+
+.logout:hover svg {
+  transform: scale(1.1);
+}
+
+.logout:hover {
+  color: black;
+  transform: translateY(-3px);
+}
+
+.profilePanel {
+  width: 259px;
+  height: 238px;
+  position: absolute;
+  top: 23%;
+  right: 0;
+  margin-top: 10px;
+  margin-right: 100px !important;
+  border-radius: 20px;
+  background-color: #fff;
+  box-shadow:
+    -4px 0px 8px 0px rgba(0, 0, 0, 0.25) inset,
+    2px 5px 14.5px 4px rgba(0, 0, 0, 0.25);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profilePanel.closed {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s ease-in-out,
+    visibility 0.5s ease-in-out;
+}
+
+.profilePanel.open {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.5s ease-in-out,
+    visibility 0.5s ease-in-out;
+}
+
+.profileCard {
+  display: flex;
+  align-items: center;
+  background-color: rgba(217, 217, 217, 0.5);
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 15px;
+  margin-top: 15px;
+  width: 200px;
+  height: 75px;
+}
+
+.profilePicture {
+  width: 50px;
+  height: 50px;
+  margin-right: 10px;
+}
+
+.profileDetails {
+  display: flex;
+  flex-direction: column;
+}
+
+.profileName {
+  color: var(--color-muted);
+  font-size: 18px;
+  margin: 0;
+  font-weight: 600;
+}
+
+.profileRole {
+  color: var(--color-muted);
+  font-size: 14px;
+  margin: 0;
+  font-weight: 400;
+}
+
+.accountActions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.manageAccount {
+  padding: 5px;
+  border: none;
+  background: none;
+  font-size: 14px;
+  color: var(--color-primary-strong);
+  margin-bottom: 10px;
+}
+
+.signOut {
+  background-color: white;
+  border: 1px solid var(--color-primary-strong);
+  color: var(--color-primary-strong);
+  padding: 5px 20px;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  text-transform: capitalize;
+  width: 200px;
+  height: 37px;
+}
+
+.signOut:hover {
+  background-color: var(--color-primary-strong);
+  color: white;
+}
+
+.main {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--background-image) no-repeat center center;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-y: auto;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Pages are as wide as the window by themselves, and as wide as this inside the layout. */
+  --page-width: 100%;
+  isolation: isolate; /* Nothing on a page can cover the sidebar */
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+}
+
+@media (min-width: 769px) {
+  .besideSidebar {
+    padding-left: 120px;
+  }
+}
+
+@media (max-width: 768px) {
+  .main {
+    align-items: flex-start;
+    padding: 15px 10px;
+  }
+
+  .navbar ul.navbarRight {
+    width: auto;
+    margin-left: auto !important;
+  }
+
+  /* The name is also in the profile panel */
+  .navbar ul li.adminName {
+    display: none;
+  }
+
+  .profilePanel {
+    top: 170px;
+    margin-right: 10px !important;
+  }
+}

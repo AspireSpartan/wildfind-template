@@ -1,0 +1,56 @@
+.wrapper {
+  width: 100%;
+}
+
+.bar {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 720px;
+  margin-left: auto;
+  height: 52px;
+  background: var(--color-surface);
+  box-shadow: 11px 14px 27px rgba(0, 0, 0, 0.25);
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  position: relative;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  margin: 0 25px 0 45px;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  color: #484848;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 0.85em;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 25px;
+  cursor: pointer;
+}
+
+.filterIcon {
+  position: absolute;
+  right: 15px;
+  padding: 0;
+  border: none;
+  background: none;
+  line-height: 0;
+  cursor: pointer;
+}
+
+.separator {
+  width: 1px;
+  height: 25px;
+  background: #afafaf;
+  position: absolute;
+  left: 60px;
+}

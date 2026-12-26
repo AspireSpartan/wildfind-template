@@ -1,0 +1,104 @@
+// The database. After changing this file, see "Changing the database" in the README.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Something that was handed in.
+model Item {
+  id             String     @id @default(uuid())
+  title          String
+  category       String
+  dateFound      String // YYYY-MM-DD
+  location       String
+  description    String
+  finderName     String
+  finderSchoolId String
+  photo          String? // File name in the photos folder
+  status         ItemStatus @default(UNCLAIMED)
+  createdAt      DateTime   @default(now())
+  requests       Request[]
+
+  @@index([status, createdAt])
+}
+
+enum ItemStatus {
+  UNCLAIMED
+  CLAIMED
+}
+
+// Someone asking to get an item back. Closed requests are kept: they are the history.
+model Request {
+  id          String        @id @default(uuid())
+  item        Item          @relation(fields: [itemId], references: [id], onDelete: Restrict)
+  itemId      String
+  name        String
+  schoolId    String
+  email       String
+  phone       String
+  description String
+  photo       String? // File name in the photos folder
+  status      RequestStatus @default(PENDING)
+  createdAt   DateTime      @default(now())
+  closedAt    DateTime?
+
+  @@index([status, createdAt])
+  @@index([itemId])
+}
+
+enum RequestStatus {
+  PENDING
+  APPROVED
+  DENIED
+}
+
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  subject   String
+  message   String
+  createdAt DateTime @default(now())
+}
+
+// What admins did. The name is copied, so an entry stays correct if the admin is renamed.
+model AdminLog {
+  id        String   @id @default(uuid())
+  action    String
+  adminName String
+  adminId   String
+  createdAt DateTime @default(now())
+}
+
+model Admin {
+  id             String          @id @default(uuid())
+  email          String          @unique // Always lower case
+  name           String
+  role           String
+  passwordHash   String
+  sessions       Session[]
+  passwordResets PasswordReset[]
+}
+
+// Only a hash of each token is stored, so reading this table doesn't let anyone sign in.
+model Session {
+  tokenHash String   @id
+  admin     Admin    @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  adminId   String
+  expiresAt DateTime
+
+  @@index([adminId])
+}
+
+model PasswordReset {
+  tokenHash String   @id
+  admin     Admin    @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  adminId   String
+  expiresAt DateTime
+
+  @@index([adminId])
+}

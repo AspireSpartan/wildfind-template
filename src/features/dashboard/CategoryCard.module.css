@@ -1,0 +1,101 @@
+.card {
+  height: 263px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  left: 0;
+  right: 0;
+  flex-shrink: 0;
+  z-index: 3;
+  transition:
+    transform 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out;
+}
+
+.card:hover {
+  transform: scale(1.15);
+}
+
+/* Smaller on a laptop, so that all nine fit */
+@media (max-width: 1560px) {
+  .card {
+    zoom: 0.83;
+  }
+}
+
+.tile {
+  width: 148px;
+  height: 263px;
+  position: relative;
+}
+
+.base {
+  width: 123px;
+  height: 234px;
+  position: relative;
+  left: 12px;
+  top: 29px;
+  background: var(--color-surface);
+  box-shadow: 2px 3px 10.7px 2px rgba(0, 0, 0, 0.25);
+  border-top-left-radius: 80px;
+  border-top-right-radius: 80px;
+  border-bottom-right-radius: 30px;
+}
+
+.title {
+  position: absolute;
+  left: 22px;
+  top: 169px;
+  color: #666666;
+  font-size: 16px;
+  font-family: var(--font-label);
+  font-style: italic;
+  font-weight: 400;
+  word-wrap: break-word;
+}
+
+.count {
+  width: 99px;
+  height: 68px;
+  position: absolute;
+  left: 41px;
+  top: 198px;
+  color: var(--color-primary);
+  font-size: 50px;
+  font-family: var(--font-admin);
+  font-weight: 700;
+  word-wrap: break-word;
+}
+
+.circle {
+  width: 148px;
+  height: 150px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: #f4efef;
+  box-shadow: 2px 1px 9.8px -2px rgba(0, 0, 0, 0.25);
+  border-radius: 9999px;
+}
+
+.line {
+  width: 92.01px;
+  height: 0;
+  position: absolute;
+  left: 27px;
+  top: 155px;
+  transform: rotate(1deg);
+  transform-origin: top left;
+  border: 1px solid #666666;
+}
+
+.emoji {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 148px;
+  text-align: center;
+  font-size: 70px;
+  line-height: 150px;
+}

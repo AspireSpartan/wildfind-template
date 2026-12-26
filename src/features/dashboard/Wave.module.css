@@ -1,0 +1,11 @@
+.wave {
+  position: relative;
+  width: 100%;
+  max-width: 1920px;
+  overflow: hidden;
+}
+
+.wave {
+  opacity: 0;
+  animation: var(--slide-up) 1.5s ease-out forwards;
+}
